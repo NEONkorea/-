@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D 지뢰찾기</title>
+<link rel="stylesheet" href="style.css">
+<main>
+ <nav>
+  <label for="mode">게임판</label>
+  <select id="mode" title="선택한 게임판으로 새 게임 시작">
+   <option value="3">3 × 3 × 3</option>
+   <option value="4">4 × 4 × 4</option>
+   <option value="5">5 × 5 × 5</option>
+   <option value="6" selected>6 × 6 × 6</option>
+   <option value="mega">MegaminX</option>
+  </select>
+  <span id="info"></span>
+ </nav>
+ <header>
+  <div class="left">
+   <output id="mines" title="남은 지뢰"></output>
+   <button id="sound" aria-label="효과음" aria-pressed="true" title="효과음 끄기 (M)">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M2 9h4l6-5v16l-6-5H2Z" fill="#222"/>
+     <g stroke="#222" stroke-width="2.2" fill="none">
+      <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+      <path class="off" d="m15 9 6 6m-6 0 6-6"/>
+     </g>
+    </svg>
+   </button>
+  </div>
+  <button id="reset" title="새 게임" aria-label="새 게임">
+   <svg viewBox="0 0 36 36" fill="#111" aria-hidden="true">
+    <circle cx="18" cy="18" r="16" fill="#ffdb20" stroke="#181818" stroke-width="2"/>
+    <path d="M5 17A13 13 0 0 1 17 5" fill="none" stroke="#fff584" stroke-width="2"/>
+    <path class="eyes" d="M11 11h4v6h-4zM21 11h4v6h-4z"/>
+    <path class="mouth" d="M10 21q8 12 16 0" fill="none" stroke="#111" stroke-width="2.5"/>
+    <path class="lost" d="M9 11l6 6m0-6-6 6m12-6 6 6m0-6-6 6M11 27q7-10 14 0" fill="none" stroke="#111" stroke-width="2.5"/>
+    <path class="won" d="M4 11h28v3h-2q0 10-10 4l-2-4-2 4Q6 24 6 14H4z"/>
+   </svg>
+  </button>
+  <div class="timers">
+   <output id="time" title="경과 시간(초)"></output>
+   <div class="countdown" title="다음 회전까지 남은 시간(초)">
+    <svg viewBox="0 0 16 20" aria-hidden="true" fill="currentColor"><path d="M1 0h14v2H1zM1 18h14v2H1zM3 3h10v3L9 10l4 4v3H3v-3l4-4-4-4zm2 1v1l3 3 3-3V4zM5 15h6l-3-3z" fill-rule="evenodd"/></svg>
+    <output id="remaining" title="다음 회전까지 남은 시간(초)"></output>
+   </div>
+  </div>
+ </header>
+ <div><canvas aria-label="3D 지뢰찾기. 드래그로 회전, 클릭으로 열기, 우클릭이나 길게 누르기로 깃발 표시"></canvas></div>
+</main>
+<script src="vendor/cannon-es.js"></script>
+<script src="sounds.js"></script>
+<script src="megaminx.js"></script>
+<script src="game.js"></script>
+</html>
